@@ -406,7 +406,7 @@ a.tile__meta:hover b { color: var(--iris); }
 .contact__title > span:last-child { color: var(--rec); }
 .contact__methods { grid-area: methods; width: min(100%,850px); }
 .contact__row {
-  display: grid; grid-template-columns: 3.5em minmax(0,1fr) auto; align-items: center;
+  display: grid; grid-template-columns: 4.5em minmax(0,1fr) auto; align-items: center;
   gap: clamp(12px,1.8vw,24px); padding-block: clamp(10px,1.6svh,22px);
   border-top: 1px solid var(--line-2); font-size: clamp(14px,1.12vw,19px);
 }
