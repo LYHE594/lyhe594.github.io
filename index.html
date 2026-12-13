@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刘奕行｜影视剪辑与动效作品集</title>
+  <meta name="description" content="刘奕行的影视后期与 AIGC 作品集。精选《清算》院线预告、world.execute(me); 界面动画、RELIC 系列概念短片、剧集重剪与日本电影预告。">
+  <meta property="og:url" content="https://lyhe594.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="刘奕行｜AIGC × 影视后期">
+  <meta property="og:image" content="https://lyhe594.github.io/assets/qing-suan-poster.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff4a2b'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/portfolio-open.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="cut.css">
+  <script>
+    // 首次绘制就呈现开场的原始画幅，脚本加载失败时自动放行。
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      const root = document.documentElement;
+      root.classList.add('first-frame');
+      const ready = () => root.classList.remove('first-frame');
+      addEventListener('DOMContentLoaded', ready, {once:true});
+      setTimeout(ready, 2000);
+    }
+  </script>
+  <script src="sequence.js" defer></script>
+  <script src="cut.js" defer></script>
+  <link rel="stylesheet" href="compare.css">
+  <script src="compare.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <!-- ============ 顶部 HUD ============ -->
+  <header class="hud">
+    <a class="hud__id" href="#top"><span class="rec" aria-hidden="true"></span><b>刘奕行</b><span lang="en">LIU YIHANG</span></a>
+    <p class="hud__seq" aria-hidden="true"><span>SEQ</span> <span data-hud-clip>00 · 片头</span></p>
+    <p class="hud__tc" aria-label="页面时间码"><span data-tc>00:00:00:00</span></p>
+    <nav class="project-cues" aria-label="切换代表作" hidden>
+      <a href="#sight" aria-label="上一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l8-8 8 8"/></svg></a>
+      <span data-cue-label></span>
+      <a href="#world-execute-me" aria-label="下一部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg></a>
+    </nav>
+    <nav class="hud__nav" aria-label="主导航">
+      <a href="#work">作品</a>
+      <a href="#timeline">经历</a>
+      <a href="#about">关于</a>
+      <a class="hud__cta" href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <!-- ============ 底部迷你时间线（导航） ============ -->
+  <nav class="scrubber" aria-label="章节时间线" data-scrubber>
+    <div class="scrubber__track">
+      <a href="#top" data-mark class="is-compact-hide" style="--c:var(--grey)"><span>片头</span></a>
+      <a href="#logline" data-mark class="is-compact-hide" style="--c:var(--bone)"><span>自述</span></a>
+      <a href="#work" data-mark data-pick style="--c:var(--mango)"><span>代表作</span></a>
+      <a href="#timeline" data-mark style="--c:var(--teal)"><span>经历</span></a>
+      <a href="#bin" data-mark class="is-compact-hide" style="--c:var(--iris)"><span>素材箱</span></a>
+      <a href="#toolkit" data-mark style="--c:var(--grey)"><span>技能</span></a>
+      <a href="#about" data-mark style="--c:var(--bone)"><span>关于</span></a>
+      <a href="#contact" data-mark style="--c:var(--rec)"><span>联系</span></a>
+      <i class="scrubber__head" data-scrub-head aria-hidden="true"></i>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- 片头：节目监视器与可拖动的剪辑序列共用同一个视频时钟 -->
+    <section class="hero" id="top" data-clip="01 · 片头" aria-labelledby="hero-name">
+      <div class="projection" aria-hidden="true"><canvas width="640" height="360"></canvas></div>
+      <div class="desk">
+        <div class="signature">
+          <h1 id="hero-name">
+            <span class="signature__cn" data-split>刘奕行</span>
+            <span class="signature__en" lang="en">Liu Yihang</span>
+          </h1>
+          <p class="specialties">影视后期<i></i>动效包装<i></i>AIGC 影像</p>
+          <p class="pitch">我剪电影预告和剧集，也用代码做动画。<br><small style="color:var(--mute);font-size:13px">在线预览 · 每部作品精选 15 秒</small></p>
+          <div class="actions">
+            <a class="primary" href="#work">查看代表作 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-8-8 8 8 8-8"/></svg></a>
+            <a href="#timeline">经历时间线 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14h16m-5-5 5 5-5 5" transform="translate(0 -2)"/></svg></a>
+          </div>
+        </div>
+
+        <div class="program" role="group" aria-label="作品混剪监视器">
+          <div class="program__title">
+            <span class="signal" aria-hidden="true"></span>
+            <b data-reel-title>《清算》终极预告</b>
+            <span data-reel-role>院线电影 · 预告剪辑</span>
+            <a class="take" href="#qing-suan" data-locate>定位项目<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+          </div>
+          <a class="program__image" data-watch href="assets/qing-suan-trailer.mp4" data-play="assets/qing-suan-trailer.mp4" data-play-title="《清算》终极预告 · 15 秒选段" data-poster="assets/qing-suan-trailer-cover.webp" aria-label="播放《清算》终极预告">
+            <video data-reel muted playsinline loop preload="metadata" src="assets/portfolio-cut.mp4" poster="assets/portfolio-open.webp" aria-hidden="true"></video>
+            <i class="hero__flash"></i>
+          </a>
+          <div class="transport" hidden>
+            <span class="deck-tc" aria-hidden="true"><span data-reel-time>00:00:00:00</span><small data-reel-duration></small></span>
+            <div class="shuttle">
+              <button type="button" data-skip="-1" aria-label="上一段" title="上一段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2v16H4zm16 0L7 12l13 8z"/></svg></button>
+              <button type="button" data-reel-toggle aria-label="播放混剪" title="播放混剪"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play-icon" d="M6 3v18l15-9z"/></svg></button>
+              <button type="button" data-skip="1" aria-label="下一段" title="下一段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4h-2v16h2zM4 4l13 8-13 8z"/></svg></button>
+            </div>
+            <div class="switches">
+              <button type="button" class="open-film" data-watch-button><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg><span>看选段</span></button>
+              <button type="button" data-flash-toggle aria-pressed="false" title="切换镜头时闪白"><span>闪白：关</span></button>
+              <button type="button" data-mute aria-label="开启混剪声音" title="开启混剪声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="mute-icon" d="M16 10l5 5m0-5-5 5"/><path class="sound-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+            </div>
+          </div>
+          <p class="deck-error" hidden role="status">混剪加载失败，可直接打开各片选段。</p>
+        </div>
+      </div>
+
+      <div class="assembly" hidden>
+        <div class="assembly__bar">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h10v5H1zm12 0h10v5H13zM1 13h5v5H1zm7 0h15v5H8z"/></svg>作品混剪</h2>
+          <span class="cut-index" aria-hidden="true"><b data-cut-index>01</b> / <span data-cut-count></span></span>
+          <button type="button" data-keys aria-haspopup="dialog" hidden>快捷键 <kbd>?</kbd></button>
+          <span class="cue"><span>点按选片 · 拖动预览</span><span class="touch-cue">横滑选片 · 点按预览</span></span>
+        </div>
+        <div class="sequence">
+          <div class="lanes" aria-hidden="true"><b>V1</b><b>A1</b></div>
+          <div class="film-scroll"><div class="rail">
+            <div class="ruler" aria-hidden="true"></div>
+            <div class="filmstrip" role="group" aria-label="选择混剪片段"></div>
+            <canvas class="audio-track" height="68" width="3600" aria-hidden="true"></canvas>
+            <input type="range" aria-label="混剪时间线" min="0" value="0" step="any">
+            <i class="needle" aria-hidden="true"></i>
+            <div class="peek" hidden aria-hidden="true"><i></i><span></span></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ 02 自述 ============ -->
+    <section class="logline" id="logline" data-clip="02 · 自述" aria-label="自我介绍">
+      <div><p class="current-job">近期任职 · 2026.07 — 2026.12　环球壹线（北京）· 后期剪辑</p>
+      <p class="logline__text">我剪<strong>电影预告</strong>和剧集，也用 AI 辅助编程，把<strong>聊天窗口</strong>和<strong>虚构的产品档案</strong>变成动画。</p>
+
+      </div>
+      <dl class="stats" data-in-group>
+        <div class="stat" style="--c:var(--mango)">
+          <dt><span class="stat__n">3</span><span class="stat__u">支预告</span></dt>
+          <dd><a href="#qing-suan">院线电影宣发<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>《清算》2025.12.05 全国上映：三支官方预告、15 秒贴片、官方 MV</dd>
+        </div>
+        <div class="stat" style="--c:var(--world-blue)">
+          <dt><span class="stat__n">1</span><span class="stat__u">支</span></dt>
+          <dd><a href="#world-execute-me">独立动画 MV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>在 world.execute(me); 中，我用对话框和鲸鱼标志串起转场，独立完成视觉设计、动效和渲染。</dd>
+        </div>
+        <div class="stat" style="--c:var(--rec)">
+          <dt><span class="stat__n">4</span><span class="stat__u">个版本</span></dt>
+          <dd><a href="#relic">RELIC 系列概念短片<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>同一枚虚构芯片，分别用产品广告和内部档案讲述。独立完成分镜、视觉设计与动画。</dd>
+        </div>
+        <div class="stat" style="--c:var(--mango)">
+          <dt><span class="stat__n">20</span><span class="stat__u">分钟 → 3</span></dt>
+          <dd><a href="#glory-ladder">横版剧集竖屏重制<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>《荣耀的阶梯》每集约 20 分钟，重剪为约 3 分钟一集的竖屏短剧</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ 03 代表作 ============ -->
+    <section class="work" id="work" data-clip="03 · 代表作" aria-labelledby="work-title">
+      <header class="sec-head">
+        <h2 id="work-title">代表作</h2>
+        <p class="sec-head__note">点开影片观看 15 秒选段，完整作品见片尾网盘。</p>
+      </header>
+
+      <!-- 01 清算 -->
+      <article id="qing-suan" tabindex="-1" class="case case--lead" style="--c:var(--mango)" data-case>
+        <div class="case__text">
+          <h3>《清算》</h3>
+          <p class="case__role">院线宣发 · 预告、贴片及官方 MV 剪辑</p>
+        </div>
+        <div class="case__media">
+          <a href="assets/qing-suan-trailer.mp4" class="screen" data-play="assets/qing-suan-trailer.mp4" data-play-title="《清算》终极预告 · 15 秒选段" data-poster="assets/qing-suan-trailer-cover.webp">
+            <video muted playsinline preload="none" poster="assets/qing-suan-trailer-cover.webp" data-autoplay src="assets/qing-suan-trailer-excerpt.mp4"></video>
+            <span class="screen__play"><i></i>预览终极预告</span>
+          </a>
+          <div class="versions" role="group" aria-label="切换清算版本">
+            <a href="assets/qing-suan-trailer.mp4" data-play="assets/qing-suan-trailer.mp4" data-play-title="《清算》终极预告 · 15 秒选段" data-poster="assets/qing-suan-trailer-cover.webp" data-excerpt="assets/qing-suan-trailer-excerpt.mp4" data-version="trailer"><img src="assets/qing-suan-trailer-cover.webp" loading="lazy" alt=""><span>终极预告</span></a>
+            <a href="assets/qing-suan-mv.mp4" data-play="assets/qing-suan-mv.mp4" data-play-title="《相信相信的力量》官方 MV · 15 秒选段" data-poster="assets/qing-suan-mv-cover.webp" data-excerpt="assets/qing-suan-mv-excerpt.mp4" data-version="mv"><img src="assets/qing-suan-mv-cover.webp" loading="lazy" alt=""><span>官方 MV</span></a>
+            <a href="assets/qing-suan-teaser.mp4" data-play="assets/qing-suan-teaser.mp4" data-play-title="《清算》15 秒贴片 · 15 秒选段" data-poster="assets/qing-suan-teaser-cover.webp" data-excerpt="assets/qing-suan-teaser-excerpt.mp4" data-version="teaser"><img src="assets/qing-suan-teaser-cover.webp" loading="lazy" alt=""><span>15 秒贴片</span></a>
+            <a href="assets/qing-suan-blood.mp4" data-play="assets/qing-suan-blood.mp4" data-play-title="《清算》以血还血版预告 · 15 秒选段" data-poster="assets/qing-suan-blood-cover.webp" data-excerpt="assets/qing-suan-blood-excerpt.mp4" data-version="blood"><img src="assets/qing-suan-blood-cover.webp" loading="lazy" alt=""><span>以血还血</span></a>
+            <a href="assets/qing-suan-character.mp4" data-play="assets/qing-suan-character.mp4" data-play-title="《清算》女主角短视频 · 15 秒选段" data-poster="assets/qing-suan-character-cover.webp" data-excerpt="assets/qing-suan-character-excerpt.mp4" data-version="character"><img src="assets/qing-suan-character-cover.webp" loading="lazy" alt=""><span>抖音短片</span></a>
+          </div>
+        </div>
+        <div class="case__links--lead">
+          <p class="case__client">环球壹线 · 陈里洋导演 · 高捷、姜皓文主演 · 2025.12.05 全国院线上映</p>
+          <button type="button" class="compare-open" data-duo="opening" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h9v14H1zM14 3h9v14h-9z"/></svg>对比贴片与终极预告的前 3 秒<span aria-hidden="true">↗</span></button>
+          <p class="case__contribution">三支官方预告中选登《终极预告》和《以血还血》。另收录 15 秒贴片、萨顶顶演唱的官方 MV 和抖音短片。</p>
+          <p class="case__links">
+            <a class="case__more" href="https://maoyan.com/films/1447633/preview?videoId=518794" target="_blank" rel="noopener">猫眼 · 官方预告 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="https://maoyan.com/films/1447633/preview?videoId=518705" target="_blank" rel="noopener">猫眼 · 官方 MV <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="https://v.douyin.com/DE_Mwbf8ih4/" target="_blank" rel="noopener">抖音 · 宣发物料 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="work/qing-suan.html">项目页 <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
+
+      <!-- 02 world.execute(me) -->
+      <article id="world-execute-me" tabindex="-1" class="case case--flip" style="--c:var(--world-blue)" data-case>
+        <div class="case__media">
+          <div class="story">
+            <a href="assets/world-execute-me.mp4" class="screen" data-poster="assets/world-execute-me.webp" data-play="assets/world-execute-me.mp4" data-play-title="world.execute(me); · 15 秒选段">
+              <video muted playsinline preload="none" poster="assets/world-chat-1.webp" data-autoplay data-story src="assets/world-stage.mp4"></video>
+              <span class="screen__play"><i aria-hidden="true"></i>播放 15 秒选段</span>
+            </a>
+            <div class="story-input" aria-hidden="true" hidden><span></span></div>
+            <button class="send-cue" hidden type="button" aria-label="发送并继续播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7M12 5v14"/></svg></button>
+            <div class="story__beats" hidden role="group" aria-label="分段预览">
+              <button type="button" aria-pressed="true"><b>01</b>重演输入</button>
+              <button type="button" aria-pressed="false"><b>02</b>生成图形</button>
+              <button type="button" aria-pressed="false"><b>03</b>气泡对话</button>
+            </div>
+            <p class="story__note">选段来自原片 1:23–1:38</p>
+          </div>
+        </div>
+        <div class="case__text">
+          <p class="case__no">02 <span>个人创作 MV 动画 · 2026.10 — 2026.11</span></p>
+          <h3 lang="en" class="mono-title">world.execute(me);</h3>
+          <p class="case__client">DeepSeek 版 · 独立创作</p>
+          <dl class="case__facts">
+            <dt>我负责</dt><dd>全片的视觉语言、动效与渲染，独立完成</dd>
+            <dt>做法</dt><dd>以同名歌曲为配乐，把聊天窗口设计成叙事空间；通过 AI 辅助编程实现对话界面动画、鲸鱼标志转场等效果，再完成全片渲染</dd>
+          </dl>
+          <p class="case__links">
+            <a class="case__more" href="https://www.xiaohongshu.com/explore/6ae5ef5e000000001500bba4?xsec_token=ABo5obL2UO-VhK1agRDBf1oei6ntmZf-21uTklzXKNoxw=&amp;xsec_source=pc_user" target="_blank" rel="noopener">小红书 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="work/world-execute-me.html">项目页 <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
+
+      <!-- 03 RELIC -->
+      <article id="relic" class="case" style="--c:var(--rec)" data-case tabindex="-1">
+        <div class="case__media">
+          <div class="paths" data-paths>
+            <div class="paths__tabs" role="tablist" aria-orientation="horizontal" hidden aria-label="RELIC 系列影片">
+              <button type="button" role="tab" id="tab-hijack" aria-controls="panel-hijack" aria-selected="true" data-path="hijack">
+                <b>劫持版</b><span>RELIC · 1′04″</span>
+              </button>
+              <button type="button" role="tab" id="tab-reconstruction" aria-controls="panel-reconstruction" aria-selected="false" tabindex="-1" data-path="reconstruction">
+                <b>重构版</b><span>RELIC 2.0 · 1′16″</span>
+              </button>
+              <button type="button" role="tab" id="tab-ad" aria-controls="panel-ad" aria-selected="false" tabindex="-1" data-path="ad">
+                <b>产品广告篇</b><span>RELIC 1.0 · 1′04″</span>
+              </button>
+              <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1" data-path="file">
+                <b>内部档案篇</b><span>RELIC 2.0 · 1′47″</span>
+              </button>
+            </div>
+            <div class="paths__stage">
+              <div class="paths__panel" id="panel-hijack" role="tabpanel" aria-labelledby="tab-hijack" data-panel="hijack">
+                <a href="assets/relic-hijack-web.mp4" class="screen" data-play="assets/relic-hijack-web.mp4" data-play-title="RELIC：劫持版 · 15 秒选段" data-poster="assets/relic-hijack.webp">
+                  <video muted playsinline preload="none" poster="assets/relic-hijack.webp" data-autoplay src="assets/relic-hijack-excerpt.mp4"></video>
+                  <span class="screen__play"><i aria-hidden="true"></i>预览劫持版</span>
+                </a>
+                <p class="paths__actions">
+                  <a class="case__more paths__source" href="https://www.xiaohongshu.com/discovery/item/6b1a55840000000004024cbb?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABySci2xBySMIeN8RDWwWTmiQmvhPGd6rb0gLfQ04rPxg=&amp;xsec_source=pc_share" target="_blank" rel="noopener">小红书 <span aria-hidden="true">↗</span></a>
+                  <a class="case__more" href="work/relic-hijack.html">劫持版详情 <span aria-hidden="true">→</span></a>
+                </p>
+              </div>
+              <div class="paths__panel" id="panel-reconstruction" role="tabpanel" aria-labelledby="tab-reconstruction" data-panel="reconstruction" hidden>
+                <a href="assets/relic-reconstruction-web.mp4" class="screen" data-play="assets/relic-reconstruction-web.mp4" data-play-title="RELIC 2.0：重构版 · 15 秒选段" data-poster="assets/relic-reconstruction.webp">
+                  <video muted playsinline preload="none" poster="assets/relic-reconstruction.webp" data-autoplay src="assets/relic-reconstruction-excerpt.mp4"></video>
+                  <span class="screen__play"><i aria-hidden="true"></i>预览重构版</span>
+                </a>
+                <p class="paths__actions">
+                  <a class="case__more paths__source" href="https://www.xiaohongshu.com/discovery/item/6b1a6a4d000000001003d110?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABySci2xBySMIeN8RDWwWTmp57MrMOVsFj-DgO4nnYNY4=&amp;xsec_source=pc_share" target="_blank" rel="noopener">小红书 <span aria-hidden="true">↗</span></a>
+                  <a class="case__more" href="work/relic-reconstruction.html">重构版详情 <span aria-hidden="true">→</span></a>
+                </p>
+              </div>
+              <div class="paths__panel" id="panel-ad" role="tabpanel" aria-labelledby="tab-ad" data-panel="ad" hidden>
+                <a href="assets/relic-web.mp4" class="screen" data-play="assets/relic-web.mp4" data-poster="assets/relic.webp" data-play-title="RELIC：守护你的灵魂 · 15 秒选段">
+                  <video muted playsinline preload="none" poster="assets/relic.webp" data-autoplay src="assets/relic-excerpt.mp4"></video>
+                  <span class="screen__play"><i></i>预览产品广告篇</span>
+                </a>
+                <div class="case__strip">
+                  <a href="assets/relic-web.mp4#t=10" data-play="assets/relic-web.mp4" data-play-title="RELIC：守护你的灵魂 · 15 秒选段" data-play-at="10"><img src="assets/relic-cut-10.webp" alt="" loading="lazy"><span>00:10 内芯读出</span></a>
+                  <a href="assets/relic-web.mp4#t=23" data-play="assets/relic-web.mp4" data-play-title="RELIC：守护你的灵魂 · 15 秒选段" data-play-at="23"><img src="assets/relic-cut-23.webp" alt="" loading="lazy"><span>00:23 数据柱</span></a>
+                  <a href="assets/relic-web.mp4#t=39" data-play="assets/relic-web.mp4" data-play-title="RELIC：守护你的灵魂 · 15 秒选段" data-play-at="39"><img src="assets/relic-cut-39.webp" alt="" loading="lazy"><span>00:39 数字永生</span></a>
+                  <a href="assets/relic-web.mp4#t=58" data-play="assets/relic-web.mp4" data-play-title="RELIC：守护你的灵魂 · 15 秒选段" data-play-at="58"><img src="assets/relic-cut-58.webp" alt="" loading="lazy"><span>00:58 片尾标志</span></a>
+                </div>
+                <p class="paths__actions">
+                  <a class="case__more" href="work/relic.html">产品广告篇详情 <span aria-hidden="true">→</span></a>
+                </p>
+              </div>
+              <div class="paths__panel" id="panel-file" role="tabpanel" aria-labelledby="tab-file" data-panel="file" hidden>
+                <a href="assets/relic-2-web.mp4" class="screen" data-play="assets/relic-2-web.mp4" data-play-title="RELIC 2.0：荒坂 P0 内部审阅 · 15 秒选段">
+                  <video muted playsinline preload="none" poster="assets/relic-2.webp" data-autoplay src="assets/relic-2-excerpt.mp4"></video>
+                  <span class="screen__play"><i></i>预览内部档案篇</span>
+                </a>
+                <div class="case__strip case__strip--3">
+                  <a href="assets/relic-2-web.mp4#t=45" data-play="assets/relic-2-web.mp4" data-play-title="RELIC 2.0：荒坂 P0 内部审阅 · 15 秒选段" data-play-at="45"><img src="assets/relic-layers-45.webp" alt="" loading="lazy"><span>00:45 拆开印迹</span></a>
+                  <a href="assets/relic-2-web.mp4#t=55" data-play="assets/relic-2-web.mp4" data-play-title="RELIC 2.0：荒坂 P0 内部审阅 · 15 秒选段" data-play-at="55"><img src="assets/relic-interface-55.webp" alt="" loading="lazy"><span>00:55 接入人体</span></a>
+                  <a href="assets/relic-2-web.mp4#t=93" data-play="assets/relic-2-web.mp4" data-play-title="RELIC 2.0：荒坂 P0 内部审阅 · 15 秒选段" data-play-at="93"><img src="assets/relic-file-93.webp" alt="" loading="lazy"><span>01:33 人物档案</span></a>
+                </div>
+                <p class="paths__actions">
+                  <a class="case__more" href="work/relic-2.html">内部档案篇详情 <span aria-hidden="true">→</span></a>
+                </p>
+              </div>
+              <i class="paths__scan" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+        <div class="case__text">
+          <p class="case__no">03 <span>概念短片系列 · 2026.10</span></p>
+          <h3 lang="en" class="mono-title">RELIC <small>series</small></h3>
+          <p class="case__client">《赛博朋克 2077》同人创作 · 创意策划与动画制作</p>
+          <dl class="case__facts">
+            <dt>我负责</dt><dd>创意、分镜、视觉设计与动画制作</dd>
+            <dt>做法</dt><dd>围绕一款虚构芯片，分别用"产品广告"和"内部档案"两种形式讲述；通过 AI 辅助编程，把分镜转成按时间轴播放的 HTML 动画</dd>
+          </dl>
+          <button type="button" class="compare-open" data-duo="dialogue" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h9v14H1zM14 3h9v14h-9z"/></svg>对比 RELIC 的不同剪法<span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <!-- 04 荣耀的阶梯 -->
+      <article id="glory-ladder" tabindex="-1" class="case case--flip" style="--c:var(--mango)" data-case>
+        <div class="case__media">
+          <div class="reframe">
+            <div class="reframe__stage">
+              <div class="reframe__frame"><img src="assets/glory-ladder.webp" alt="《荣耀的阶梯》剧照：两位主演坐在红色宫廷布景中" loading="lazy"></div>
+            </div>
+            <div class="reframe__bars">
+              <p><span>原剧横版</span><i style="--w:100%"></i><b>≈ 20 min</b></p>
+              <p><span>竖屏重剪</span><i class="cut" style="--w:15%"></i><b>≈ 3 min</b></p>
+            </div>
+          </div>
+        </div>
+        <div class="case__text">
+          <p class="case__no">04 <span>剧集竖屏重制 · 2026.07 — 2026.11</span></p>
+          <h3>《荣耀的阶梯》</h3>
+          <p class="case__client">环球壹线 · 赵曦夕、张晓琦导演 · 姜之南、王佳玉等主演 · 2026.09 爱奇艺上线</p>
+          <dl class="case__facts">
+            <dt>我负责</dt><dd>素材粗剪与叙事梳理，竖屏版本的重剪和画幅适配</dd>
+            <dt>做法</dt><dd>先按约 3 分钟一集的节奏重组剧情，再逐镜头调整取景，把 16∶9 横版画面改为 9∶16 竖屏。</dd>
+          </dl>
+          <p class="case__links">
+            <a class="case__more" href="https://www.iqiyi.com/v_1zzc0lwd0oc.html" target="_blank" rel="noopener">爱奇艺 · 原剧 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="work/glory-ladder.html">项目页 <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
+
+      <!-- 05 玉岛 -->
+      <article id="tamashima" tabindex="-1" class="case" style="--c:var(--iris)" data-case>
+        <div class="case__media">
+          <a href="assets/tamashima-b.mp4" class="screen" data-play="assets/tamashima-b.mp4" data-play-title="《玉岛宠物美容师物语》预告 B · 15 秒选段">
+            <video muted playsinline preload="none" poster="assets/tamashima-b-cover.webp" data-autoplay src="assets/tamashima-b-excerpt.mp4"></video>
+            <span class="screen__play"><i></i>预览预告 B</span>
+          </a>
+          <div class="case__strip case__strip--3">
+            <a href="assets/tamashima-a.mp4" data-play="assets/tamashima-a.mp4" data-play-title="《玉岛宠物美容师物语》预告 A · 15 秒选段"><img src="assets/tamashima-a-cover.webp" alt="" loading="lazy"><span>预告 A</span></a>
+            <a href="assets/tamashima-b.mp4" data-play="assets/tamashima-b.mp4" data-play-title="《玉岛宠物美容师物语》预告 B · 15 秒选段"><img src="assets/tamashima-b-cover.webp" alt="" loading="lazy"><span>预告 B</span></a>
+            <a href="assets/tamashima-c.mp4" data-play="assets/tamashima-c.mp4" data-play-title="《玉岛宠物美容师物语》预告 C · 15 秒选段"><img src="assets/tamashima-c-cover.webp" alt="" loading="lazy"><span>预告 C</span></a>
+          </div>
+        </div>
+        <div class="case__text">
+          <p class="case__no">05 <span>日本独立电影 · 2024.08 — 2024.11</span></p>
+          <h3 lang="ja">たましまトリマー物語</h3>
+          <p class="case__client">《玉岛宠物美容师物语》· 玉岛映画制作委员会 · 后期剪辑 &amp; 导演助理（日本实习）</p>
+          <dl class="case__facts">
+            <dt>我负责</dt><dd>在日语工作环境中协助现场拍摄；三支官方预告片的素材筛选与剪辑</dd>
+            <dt>收获</dt><dd>跟完一部日本独立电影从拍摄、后期到宣发的完整流程</dd>
+          </dl>
+          <p class="case__links">
+            <a class="case__more" href="https://www.bilibili.com/video/BV1UnjJztEb1/" target="_blank" rel="noopener">哔哩哔哩 · 预告 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="https://www.tamashima-torima.com" target="_blank" rel="noopener">电影官网 <span aria-hidden="true">↗</span></a>
+            <a class="case__more" href="work/tamashima.html">项目页 <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
+
+      <article class="case case--flip" id="pentium-media" tabindex="-1" data-case style="--c:#e4be88">
+        <div class="case__media">
+          <a class="festival-stills" href="work/pentium-media.html" aria-label="查看清明与劳动节短片的创作记录">
+            <figure><img src="assets/qh-scroll-wide.webp" width="512" height="288" loading="lazy" alt="清明长卷中的牌楼与街市"><figcaption>清明 · 奔腾融媒视频号</figcaption></figure>
+            <figure><img src="assets/labour-day.webp" width="576" height="324" loading="lazy" alt="控制台前的工作人员与光伏阵列"><figcaption>劳动节 · 电视台客户端</figcaption></figure>
+          </a>
+        </div>
+        <div class="case__text">
+          <p class="case__no">06 <span>电视台节日短片 · 2026.02 — 2026.06</span></p>
+          <h3>奔腾融媒</h3>
+          <p class="case__client">内蒙古广播电视台 · 两支 AI 节日短片</p>
+          <dl class="case__facts">
+            <dt>我负责</dt><dd>独立完成视觉设计、AI 画面生成与剪辑包装</dd>
+            <dt>清明</dt><dd>用一幅移动的长卷，串起内蒙古十二盟市的风物。</dd>
+            <dt>劳动节</dt><dd>用统一的极简构图，呈现治沙、粮食、能源和铁路四个主题。</dd>
+          </dl>
+          <p class="case__links"><a class="case__more" href="work/pentium-media.html">查看影片静帧与创作记录 <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+
+      <section class="short-works" id="featured-shorts" aria-labelledby="short-works-title">
+        <header class="sec-head sec-head--row">
+          <h3 id="short-works-title">学生短片</h3>
+        </header>
+        <article id="end-of-summer" tabindex="-1" class="case case--flip" aria-labelledby="featured-end-of-summer" style="--c:#79b8dc">
+          <div class="case__media">
+            <a class="screen" href="assets/end-of-summer.mp4" data-play="assets/end-of-summer.mp4" data-play-title="《彼夏之终》 · 15 秒选段" data-poster="assets/end-of-summer-cover.webp" aria-label="播放《彼夏之终》">
+              <video muted playsinline preload="none" poster="assets/end-of-summer-cover.webp" data-autoplay src="assets/end-of-summer-excerpt.mp4"></video>
+              <span class="screen__play"><i aria-hidden="true"></i>播放选段</span>
+            </a>
+          </div>
+          <div class="case__text">
+            <h4 id="featured-end-of-summer">《彼夏之终》</h4>
+            <p class="case__client">实拍 × AE 动画 · 2′00″</p>
+            <dl class="case__facts">
+              <dt>我负责</dt><dd>独立完成实拍、动画与合成</dd>
+              <dt>作品</dt><dd>用 After Effects 把线描动画角色合成进实拍画面。</dd>
+            </dl>
+            <p class="case__links">
+              <a class="case__more" href="work/end-of-summer.html" aria-label="《彼夏之终》项目详情">项目详情 <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </article>
+        <article id="to-myself" tabindex="-1" class="case" aria-labelledby="featured-to-myself" style="--c:#a3c590">
+          <div class="case__media">
+            <a class="screen" href="assets/to-myself.mp4" data-play="assets/to-myself.mp4" data-play-title="《敬启、至我》 · 15 秒选段" data-poster="assets/to-myself-cover.webp" aria-label="播放《敬启、至我》">
+              <video muted playsinline preload="none" poster="assets/to-myself-cover.webp" data-autoplay src="assets/to-myself-excerpt.mp4"></video>
+              <span class="screen__play"><i aria-hidden="true"></i>播放选段</span>
+            </a>
+          </div>
+          <div class="case__text">
+            <h4 id="featured-to-myself">《敬启、至我》</h4>
+            <p class="case__client">文艺微电影 · 5′25″</p>
+            <dl class="case__facts">
+              <dt>我负责</dt><dd>策划、导演、摄影、剪辑与调色</dd>
+              <dt>作品</dt><dd>用一封信串起少年和成年时期的自己。作品曾于日本仓敷市立美术馆展出。</dd>
+            </dl>
+            <p class="case__links">
+              <a class="case__more" href="work/to-myself.html" aria-label="《敬启、至我》项目详情">项目详情 <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </article>
+        <article id="sight" tabindex="-1" class="case case--flip" aria-labelledby="featured-sight" style="--c:#d7a0af">
+          <div class="case__media">
+            <a class="screen" href="assets/sight.mp4" data-play="assets/sight.mp4" data-play-title="《視線》 · 15 秒选段" data-poster="assets/sight-cover.webp" aria-label="播放《視線》">
+              <video muted playsinline preload="none" poster="assets/sight-cover.webp" data-autoplay src="assets/sight-excerpt.mp4"></video>
+              <span class="screen__play"><i aria-hidden="true"></i>播放选段</span>
+            </a>
+          </div>
+          <div class="case__text">
+            <h4 id="featured-sight">《視線》</h4>
+            <p class="case__client">实验短片 · 7′42″</p>
+            <dl class="case__facts">
+              <dt>我负责</dt><dd>导演、摄影与剪辑</dd>
+              <dt>作品</dt><dd>用不连续的镜头和意识流手法描写烟灰与烟头。获影像演习课程 S 评价。</dd>
+            </dl>
+            <p class="case__links">
+              <a class="case__more" href="work/sight.html" aria-label="《視線》项目详情">项目详情 <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ============ 04 经历：时间线 ============ -->
+    <section class="timeline" id="timeline" data-clip="04 · 经历" aria-labelledby="tl-title">
+      <div class="timeline__pin">
+        <header class="sec-head sec-head--row">
+          <p class="marker"><span class="in">IN</span> 04 · TIMELINE</p>
+          <h2 id="tl-title">经历<span class="sec-head__sub">2021 → 现在</span></h2>
+          <button class="tl-toggle" type="button" data-tl-toggle aria-expanded="false" aria-controls="tl-list">查看完整履历</button>
+          <div class="tl-row">
+            <p class="tl-now"><span class="rec" aria-hidden="true"></span><b>现在</b><span class="tl-now__detail">环球壹线（北京）· 后期剪辑 · 2026.07 — 2026.12</span></p>
+            <p class="sec-head__note tl-hint">点击片段查看职责，也可滚动浏览全部经历。</p>
+          </div>
+        </header>
+
+        <div class="nle" data-nle>
+          <div class="nle__labels" aria-hidden="true">
+            <span class="nle__tc"><b data-head-date>2021.01</b></span><span>V3 · 个人创作</span><span>V2 · 项目</span><span>V1 · 工作</span><span>A1 · 教育</span>
+          </div>
+          <div class="nle__body">
+            <div class="nle__ruler" aria-hidden="true" data-ruler></div>
+            <div class="nle__tracks" data-tracks></div>
+            <p class="nle__focus-label" data-track-label aria-hidden="true" hidden></p>
+            <i class="nle__head" data-head aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="inspector" data-inspector>
+          <div class="inspector__bar">
+            <p class="inspector__mode" data-i-mode>跟随播放头</p>
+            <button type="button" class="inspector__unpin" data-unpin hidden>恢复跟随播放头</button>
+          </div>
+          <p class="inspector__date" data-i-date aria-live="polite">2021.04 — 2025.03</p>
+          <h3 data-i-title>日本仓敷艺术科学大学</h3>
+          <p class="inspector__org" data-i-org>艺术学院 · 媒体影像专业 · 影像专攻 · 学士</p>
+          <p class="inspector__desc" data-i-desc aria-live="polite"></p>
+          <div class="inspector__more" data-i-more hidden>
+            <p class="inspector__more-label">同一时段还有</p>
+            <div class="inspector__chips" data-i-chips></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 无脚本 / 手机端也能读到的完整列表（新 → 旧） -->
+      <ol class="timeline__list" id="tl-list" data-tl-list>
+        <li data-start="2026.50" data-end="2026.99" data-track="1" data-c="mango">
+          <time>2026.07 — 2026.12</time><h3>环球壹线（北京）</h3><p class="org">后期剪辑</p>
+          <p>参与《荣耀的阶梯》的素材粗剪与叙事梳理，负责竖屏版本的重剪和画幅适配。该剧 2026 年 9 月于爱奇艺上线。</p></li>
+        <li data-short="动画" data-start="2026.75" data-end="2026.92" data-track="3" data-c="iris">
+          <time>2026.10 — 2026.11</time><h3>world.execute(me); · RELIC 系列</h3><p class="org">个人创作 · MV 动画与概念短片</p>
+          <p>以聊天窗口为叙事空间的 MV 动画，以及围绕一款虚构芯片的两部概念短片。均通过 AI 辅助编程把分镜做成 HTML 动画并渲染成片。</p></li>
+        <li data-short="竖屏重剪" data-start="2026.50" data-end="2026.88" data-track="2" data-c="mango">
+          <time>2026.07 — 2026.11</time><h3>《荣耀的阶梯》竖屏重制</h3><p class="org">横版剧集 → 竖屏短剧</p>
+          <p>将约 20 分钟一集的横版剧集重剪为约 3 分钟一集的竖屏短剧，按移动端观看节奏重新组织单集叙事。</p></li>
+        <li data-start="2026.08" data-end="2026.48" data-track="1" data-c="grey" data-short="奔腾融媒">
+          <time>2026.02 — 2026.06</time><h3>内蒙古广播电视台 · 奔腾融媒</h3><p class="org">后期剪辑 · 视觉包装</p>
+          <p>独立完成两支节日短片的视觉设计、AI 画面生成与剪辑包装，设计口播封面生成智能体。<a class="archive-link" href="work/pentium-media.html">项目记录 →</a></p></li>
+        <li data-start="2025.08" data-end="2025.99" data-track="1" data-c="mango">
+          <time>2025.02 — 2025.12</time><h3>环球壹线（北京）</h3><p class="org">后期剪辑 · 海报设计</p>
+          <p>为院线电影《清算》剪辑三支官方预告、一支 15 秒贴片及官方 MV；负责官方抖音短视频剪辑，并按各平台投放要求调整海报与剧照。</p></li>
+        <li data-short="清算宣发" data-start="2025.42" data-end="2025.99" data-track="2" data-c="mango">
+          <time>2025.06 — 2025.12</time><h3>电影《清算》院线宣发</h3><p class="org">2025.12.05 全国院线上映</p>
+          <p>剪辑三支官方预告、一支 15 秒贴片及官方 MV《相信相信的力量》。高捷、姜皓文主演，陈里洋导演。</p></li>
+        <li data-short="玉岛" data-start="2024.58" data-end="2024.92" data-track="1" data-c="iris">
+          <time>2024.08 — 2024.11</time><h3>玉岛映画制作委员会（日本）</h3><p class="org">后期剪辑 · 导演助理 · 日本实习</p>
+          <p>在日语工作环境中协助独立电影《たましまトリマー物語》的现场拍摄，负责三支官方预告片的素材筛选与剪辑。</p></li>
+        <li data-short="敬启" data-start="2024.33" data-end="2024.75" data-track="3" data-c="iris">
+          <time>2024</time><h3>《敬启、至我》</h3><p class="org">执导 · 剪辑</p>
+          <p>以书信为载体，让少年的自己和成年的自己隔着时间对话。作品于日本仓敷市立美术馆展出。</p></li>
+        <li data-short="視線" data-start="2023.50" data-end="2024.02" data-track="3" data-c="iris">
+          <time>2023 — 2024</time><h3>实验短片《視線》</h3><p class="org">导演 · 摄影 · 剪辑</p>
+          <p>以不连续的拍摄和意识流手法，借烟灰与烟头讨论个体的存在与虚无。获影像演习课程 S 评价。</p></li>
+        <li data-start="2021.30" data-end="2023.45" data-track="3" data-c="iris">
+          <time>在校期间</time><h3>学生时期代表作品</h3><p class="org">《直至孤独消散》《给新恋人们》《彼夏之终》《神佛》《全与一》</p>
+          <p>独立完成真人短片和 MV 的导演、拍摄与剪辑。《彼夏之终》将线描动画合成到实拍画面中，《神佛》《全与一》为独立创作。</p></li>
+        <li data-start="2021.25" data-end="2025.17" data-track="4" data-c="grey">
+          <time>2021.04 — 2025.03</time><h3>日本仓敷艺术科学大学</h3><p class="org">艺术学院 · 媒体影像专业 · 影像专攻 · 学士</p>
+          <p>影像理论、剧本理论、后期合成、3D 建模、HTML 设计、游戏开发、编程开发、平面与图形设计、LOGO 与文字设计、色彩学、构成学……</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ 05 素材箱 ============ -->
+    <section class="bin" id="bin" data-clip="05 · 素材箱" aria-labelledby="bin-title">
+      <header class="sec-head">
+        <p class="marker"><span class="in">IN</span> 05 · BIN</p>
+        <h2 id="bin-title" data-split>素材箱</h2>
+        <p class="sec-head__note">短片、MV 与动画。<span class="only-hover">鼠标在画面上左右移动可以预览，</span>点击观看选段。</p>
+      </header>
+      <ul class="bin__grid">
+        <li><a href="assets/to-myself.mp4" class="tile" data-scrub data-play="assets/to-myself.mp4" data-play-title="《敬启、至我》 · 15 秒选段" aria-label="播放《敬启、至我》">
+          <span class="tile__screen"><img src="assets/to-myself-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/to-myself-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" href="work/to-myself.html"><b>《敬启、至我》</b><span>文艺微电影 · 执导/剪辑 · 仓敷市立美术馆展出</span></a></li>
+        <li><a href="assets/sight.mp4" class="tile" data-scrub data-play="assets/sight.mp4" data-play-title="《視線》 · 15 秒选段" aria-label="播放《視線》">
+          <span class="tile__screen"><img src="assets/sight-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/sight-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" href="work/sight.html"><b>《視線》</b><span>实验短片 · 7′42″ · 影像演习课程 S 评价</span></a></li>
+        <li><a href="assets/end-of-summer.mp4" class="tile" data-scrub data-play="assets/end-of-summer.mp4" data-play-title="《彼夏之终》 · 15 秒选段" aria-label="播放《彼夏之终》">
+          <span class="tile__screen"><img src="assets/end-of-summer-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/end-of-summer-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" href="work/end-of-summer.html"><b>《彼夏之终》</b><span>实拍 × AE 动画合成 · 2′00″</span></a></li>
+        <li><a href="assets/new-lovers.mp4" class="tile" data-scrub data-play="assets/new-lovers.mp4" data-play-title="《给新恋人们》 · 15 秒选段" aria-label="播放《给新恋人们》">
+          <span class="tile__screen"><img src="assets/new-lovers-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/new-lovers-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" id="new-lovers" href="work/new-lovers.html"><b>《给新恋人们》</b><span>MV · 1′27″ · 导演/摄影/剪辑</span></a></li>
+        <li id="hoshi-no-yukue"><a href="assets/hoshi-no-yukue-stream.mp4" class="tile" data-scrub data-play="assets/hoshi-no-yukue-stream.mp4" data-play-title="《星の行方》 · 15 秒选段" data-poster="assets/hoshi-no-yukue-cover.webp" aria-label="播放《星の行方》">
+          <span class="tile__screen"><img src="assets/hoshi-no-yukue-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/hoshi-no-yukue-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" href="work/hoshi-no-yukue.html"><b>《星の行方》</b><span>动画短片 · 7′00″ · 剪辑与后期合成</span></a></li>
+        <li id="until-loneliness-fades">
+          <a href="assets/until-loneliness-fades.mp4" class="tile" data-scrub data-play="assets/until-loneliness-fades.mp4" data-play-title="《直至孤独消散》 · 15 秒选段" data-poster="assets/until-loneliness-fades-cover.webp" aria-label="播放《直至孤独消散》">
+            <span class="tile__screen"><img src="assets/until-loneliness-fades-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/until-loneliness-fades-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span>
+          </a>
+          <a class="tile__meta" href="https://www.bilibili.com/video/BV1K4jJzsEpp/" target="_blank" rel="noopener"><b>《直至孤独消散》</b><span>剧情短片 · 6′08″ · 哔哩哔哩 ↗</span></a>
+        </li>
+        <li><a href="assets/shen-fo.mp4" class="tile" data-scrub data-play="assets/shen-fo.mp4" data-play-title="《神佛》 · 15 秒选段" aria-label="播放《神佛》">
+          <span class="tile__screen"><img src="assets/shen-fo-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/shen-fo-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" id="shen-fo" href="work/shen-fo.html"><b>《神佛》</b><span>线描动画 · 0′52″ · 中日双语字幕</span></a></li>
+        <li><a href="assets/all-and-one.mp4" class="tile" data-scrub data-play="assets/all-and-one.mp4" data-play-title="《全与一》 · 15 秒选段" aria-label="播放《全与一》">
+          <span class="tile__screen"><img src="assets/all-and-one-cover.webp" alt="" loading="lazy"><video muted playsinline preload="none" data-src="assets/all-and-one-excerpt.mp4"></video><i class="tile__line"></i><span aria-hidden="true" class="tile__tc">00:00</span></span></a>
+          <a class="tile__meta" id="all-and-one" href="work/all-and-one.html"><b>《全与一》</b><span>MG 动画 · 1′50″</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ============ 06 技能 ============ -->
+    <section class="toolkit" id="toolkit" data-clip="06 · 技能" aria-labelledby="tk-title">
+      <header class="sec-head">
+        <p class="marker"><span class="in">IN</span> 06 · EFFECT CONTROLS</p>
+        <h2 id="tk-title" data-split>技能</h2>
+      </header>
+      <div class="fx" data-in-group>
+        <section class="fx__group" style="--c:var(--mango)">
+          <h3><span class="fx__key"></span>影视制作</h3>
+          <ul><li>分镜与脚本策划</li><li>拍摄 · 剪辑<small>Premiere Pro · 剪映</small></li><li>后期调色<small>DaVinci Resolve</small></li><li>特效包装<small>After Effects</small></li></ul>
+        </section>
+        <section class="fx__group" style="--c:var(--teal)">
+          <h3><span class="fx__key"></span>AIGC 工具</h3>
+          <ul><li>图像生成<small>Image 2.5 · Nano Banana · Midjourney</small></li><li>视频生成<small>Seedance · Runway</small></li><li>辅助编程<small>Codex · Claude</small></li><li>智能体设计<small>Agent</small></li><li>配音 · 音乐<small>GPT-SoVITS · CosyVoice · Suno · Lyria 3</small></li><li>画质增强<small>Topaz AI</small></li></ul>
+        </section>
+        <section class="fx__group" style="--c:var(--iris)">
+          <h3><span class="fx__key"></span>艺术设计</h3>
+          <ul><li>平面设计<small>海报 · LOGO · 插画 — Photoshop · Illustrator</small></li><li>动态图形设计<small>After Effects</small></li><li>网页设计与动画<small>HTML · CSS</small></li></ul>
+        </section>
+        <section class="fx__group" style="--c:var(--grey)">
+          <h3><span class="fx__key"></span>数字技术</h3>
+          <ul><li>游戏开发<small>Unity</small></li><li>3D 建模<small>Blender · ZBrush</small></li><li>编程基础<small>Python · Java</small></li></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 07 关于 ============ -->
+    <section class="about" id="about" data-clip="07 · 关于" aria-labelledby="about-title">
+      <div class="about__grid">
+        <figure class="portrait" data-portrait>
+          <img src="assets/liu-yihang-portrait.jpg" width="1122" height="1402" alt="刘奕行的正面肖像" loading="lazy">
+          <canvas class="portrait__canvas" aria-hidden="true"></canvas>
+          <figcaption><span>LIU YIHANG</span><span>2002</span></figcaption>
+        </figure>
+        <div class="about__text">
+          <p class="marker"><span class="in">IN</span> 07 · ABOUT</p>
+          <h2 id="about-title">在日本学影像，<br>回国做影像。</h2>
+          <p>我在日本仓敷艺术科学大学主修影像。学生时代，我用一封信串起两个年龄的自己，执导并剪辑了短片《敬启、至我》。这部作品后来在仓敷市立美术馆展出。</p>
+          <p>在日本独立电影《玉岛宠物美容师物语》的片场，我协助导演拍摄，随后剪辑了三支预告。回国后，我继续做电影宣发和剧集剪辑，也开始用 AI 辅助编程，把分镜做成网页动画。</p>
+          <dl class="about__facts">
+            <div><dt>学历</dt><dd>仓敷艺术科学大学 · 学士</dd></div>
+            <div><dt>语言</dt><dd>中文 · 日语（工作语言）</dd></div>
+            <div><dt>方向</dt><dd>AIGC · 影视后期</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker__run">
+        <span>影像理论</span><span>剧本理论</span><span>动漫理论</span><span>媒体艺术理论</span><span>认知科学理论</span><span>艺术理论</span><span>美术史</span><span>设计史</span><span>后期合成</span><span>3D 建模</span><span>HTML 设计</span><span>游戏开发</span><span>编程开发</span><span>平面设计</span><span>图形设计</span><span>LOGO 设计</span><span>文字设计</span><span>色彩学</span><span>构成学</span><span>哲学</span>
+      </div></div>
+    </section>
+
+    <!-- ============ 08 联系：片尾 ============ -->
+    <section class="contact" id="contact" data-clip="08 · 片尾" aria-labelledby="contact-title">
+      <p class="marker"><span class="out">OUT</span> 08 · END CARD</p>
+      <h2 id="contact-title" class="contact__title"><span data-split>下一部片子，</span><span data-split>一起剪？</span></h2>
+      <div class="contact__methods">
+        <div class="contact__row">
+          <span class="contact__label">邮箱</span>
+          <a class="contact__value" href="mailto:liuyihange594@163.com" id="contact-email">liuyihange594@163.com</a>
+          <button class="contact__copy" type="button" hidden data-copy="contact-email" aria-label="复制邮箱">复制邮箱</button>
+        </div>
+        <div class="contact__row">
+          <span class="contact__label">微信号</span>
+          <span class="contact__value" id="contact-wechat">-_-lIhlIlIlIE</span>
+          <button class="contact__copy" type="button" hidden data-copy="contact-wechat" aria-label="复制微信号">复制微信号</button>
+        </div>
+        <div class="contact__row">
+          <span class="contact__label">个人网址</span>
+          <a class="contact__value" href="https://lyhe594.github.io/" id="contact-site" target="_blank" rel="noopener">lyhe594.github.io</a>
+          <button class="contact__copy" type="button" hidden data-copy="contact-site" aria-label="复制个人网址">复制网址</button>
+        </div>
+        <span class="contact__status" data-copy-status role="status" aria-live="polite"></span>
+      </div>
+      <a class="contact__qr" href="assets/wechat-contact.png" target="_blank" rel="noopener" aria-label="在新标签页打开微信二维码原图">
+        <span class="contact__code"><img src="assets/wechat-contact.png" loading="lazy" width="1002" height="1420" alt="刘奕行的微信二维码"></span>
+        <span class="contact__caption">扫码加微信 <i aria-hidden="true">↗</i></span>
+      </a>
+      <ul class="contact__links">
+        <li><a href="https://pan.baidu.com/s/13941LXpsm2SX-jro4HBttg?pwd=LYHH" target="_blank" rel="noopener">完整作品集（百度网盘 · 提取码 LYHH）↗</a></li>
+      </ul>
+      <p class="fin" aria-hidden="true"><span>終</span><span data-tc-end>00:00:00:00</span></p>
+    </section>
+  </main>
+
+  <dialog id="keys" aria-labelledby="keys-title">
+    <form method="dialog"><h2 id="keys-title">剪辑台快捷键</h2><button>关闭 ×</button></form>
+    <dl>
+      <dt>首页混剪</dt><dd><kbd>J</kbd> 上一段　<kbd>K</kbd> 播放或暂停　<kbd>L</kbd> 下一段</dd>
+      <dt>暂停时</dt><dd><kbd>←</kbd> <kbd>→</kbd> 逐帧查看</dd>
+      <dt>当前作品</dt><dd><kbd>F</kbd> 打开影院</dd>
+      <dt>对比进度条</dt><dd><kbd>←</kbd> <kbd>→</kbd> 逐帧　按住 <kbd>Shift</kbd> 跳半秒</dd>
+      <dt>播放控制</dt><dd><kbd>Space</kbd> 播放或暂停　<kbd>Esc</kbd> 关闭弹窗</dd>
+    </dl>
+  </dialog>
+  <dialog class="pick-list" aria-labelledby="pick-label">
+    <header><b id="pick-label">选择代表作</b><button type="button" data-dismiss>关闭</button></header>
+    <nav aria-label="代表作目录"></nav>
+    <a href="#work" class="pick-first">回到代表作开头 ↑</a>
+  </dialog>
+  <!-- ============ 播放器 ============ -->
+  <dialog class="player" data-player aria-label="视频播放器">
+    <div class="player__bar">
+      <p data-player-title></p>
+      <p class="player__warn" data-player-warn hidden></p>
+      <button type="button" data-player-close aria-label="关闭">关闭 <kbd>Esc</kbd></button>
+    </div>
+    <p class="player__error" role="status" data-modal-error hidden>视频未能加载。<button type="button" data-alt hidden></button> <a data-modal-file>直接打开文件</a> <button type="button" data-return>返回作品</button></p>
+    <div class="player__media">
+      <video controls playsinline preload="metadata" data-player-video></video>
+      <p class="player__loading" data-modal-loading role="status" hidden>正在加载视频…</p>
+    </div>
+  </dialog>
+
+
+</body>
+</html>
+
