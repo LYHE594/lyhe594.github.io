@@ -49,7 +49,7 @@ nav button[aria-current] small{color:var(--red)}
 @media(max-width:1100px),(max-height:715px){nav button{gap:5px;flex-direction:column;font-size:12px;padding-top:10px}}
 @media(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5){
  main{width:100%;padding:12px 0 28px}
- header{margin:0 4vw;height:56px}header h1{display:none}header a{font-size:12px}header a small{font-size:10px}
+ header{margin:0 4vw;height:56px}header h1{display:none}header a{font-size:12px}
  #go span{padding:9px 14px;font-size:12px;gap:8px}
  #go time{font-size:11px;padding-left:8px}#go svg{width:11px;height:13px}
  nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:22px 5vw 0}nav button{flex-direction:row;gap:14px;align-items:center;padding:11px 0;min-height:47px;font-size:13px}
@@ -64,12 +64,11 @@ header{position:relative;gap:18px}
 header h1{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:1220px),(max-height:790px){header h1{display:none}}
 @media(max-width:740px),(max-height:610px){
- header{gap:9px}#download small{display:none}
- #quality{margin:auto;padding:2px}
+ header{gap:9px}
+ #quality{padding:2px}
  #quality button{height:34px;padding:0 8px;font-size:12px;gap:4px}
  #quality small{font-size:10px}header a{gap:5px}
 }
-@media(max-width:430px){#download .label{display:none}#download{min-width:34px;justify-content:center}#download svg{height:21px;width:21px}}
 @media(max-width:365px){header{margin:0 2vw}#quality button{padding:0 5px}header a{font-size:11px}}
 @media(orientation:landscape) and (max-height:535px){
  main{width:min(100vw,calc((100svh - 46px)*16/9));padding:0}
@@ -88,10 +87,9 @@ header h1{position:absolute;left:50%;transform:translateX(-50%);white-space:nowr
 <button type="button" data-mode="hd" aria-pressed="true" aria-label="1080p 每秒 60 帧" title="1080p · 60 帧"><span>1080P</span><small>60帧</small></button>
 <button type="button" data-mode="uhd" aria-pressed="false" aria-label="4K 每秒 60 帧" title="4K · 60 帧，适合高速网络"><span>4K</span><small>60帧</small></button>
 </div>
-<a id="download" aria-label="下载 4K 原片，1.23 GB" title="下载 4K 原片 · 1.23 GB" href="https://github.com/LYHE594/lyhe594.github.io/releases/download/signal-2026-4k/SIGNAL_Liu-Yihang_2026_4K60.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="label">下载 4K 原片</span> <small>1.23 GB</small></a>
 </header>
 <section class="stage" aria-label="刘奕行 2026 年作品集 SIGNAL">
-<video aria-label="SIGNAL 2026 刘奕行作品集" controls playsinline preload="none" poster="poster.webp" src="signal-1080p60.mp4">请使用支持 MP4 的浏览器，或<a href="signal-1080p60.mp4">打开视频文件</a>。</video>
+<video aria-label="SIGNAL 2026 刘奕行作品集" controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="poster.webp" src="signal-1080p60.mp4">请使用支持 MP4 的浏览器播放。</video>
 <button id="go" aria-label="播放影片"><span><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1L15 9L1 17Z"/></svg>播放影片 <time datetime="PT87.65S">01:28</time></span></button>
 <div id="note" role="status"></div>
 </section>
@@ -102,6 +100,7 @@ const v=document.querySelector('video'),go=document.querySelector('#go'),note=do
 const times=[0,17,28,52,80,100,136,175].map(n=>Math.ceil(n*60/128*60)/60)
 const names=['AWAKE','SIGNAL','EXECUTE','IMPACT','FORM','SILENCE','CREATE','IDENTITY']
 const choices=[...document.querySelectorAll('#quality button')]
+v.addEventListener('contextmenu',e=>e.preventDefault())
 const hd=v.getAttribute('src'),uhd='uhd/stream.m3u8'
 const nativeHLS=!!v.canPlayType('application/vnd.apple.mpegurl')&&(!window.MediaSource||/^Apple/.test(navigator.vendor))
 let mode='hd',source='hd',engine,library,epoch=0,pending=null,selected=-1,savedTime=0
@@ -150,7 +149,7 @@ function failure(){
  }
  stopTimers()
  pending=null
- message('加载失败，请重试或下载原片')
+ message('加载失败，请检查网络后重试')
  go.hidden=false
  v.controls=false
 }
