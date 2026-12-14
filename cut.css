@@ -1494,3 +1494,46 @@ body:has(#keys[open]) {overflow:hidden}
   #qing-suan .case__links--lead { display:flex;flex-direction:column }
   #qing-suan .compare-open { order:-1;margin:0 0 12px }
 }
+
+
+/* SIGNAL links */
+.hero .actions {align-items:center;gap:clamp(14px,1.6vw,30px)}
+.hero .actions a {white-space:nowrap}
+.hero .actions .showreel-link {gap:6px;color:var(--bone)}
+.showreel-link svg,.showreel-link time {color:var(--mango)}
+.actions .showreel-link:hover svg {transform:translateX(2px)}
+.showreel-link time {font:600 .86em var(--mono)}
+.contact__links .showreel-address {display:inline-flex;gap:.6em;align-items:baseline;color:var(--bone);margin-bottom:6px}
+.showreel-address span {font-family:var(--mono);color:var(--mango)}
+.showreel-address:hover span {text-decoration:underline}
+@media(max-width:1200px){
+  .hero .actions {gap:14px}
+  .hero .actions a {gap:5px}
+  .hero .actions .primary {padding-inline:12px}
+  .hero .actions .action-extra {display:none}
+}
+@media(max-width:990px) and (min-width:821px),(max-width:374px),(orientation:landscape) and (max-height:520px){
+  .hero .actions {gap:12px}
+  .hero .actions a {font-size:12px}
+  .hero .actions .primary {padding-inline:9px}
+  .showreel-link time {display:none}
+}
+@media(max-width:560px) {
+  .contact__links .showreel-address {margin-bottom:0;padding:4px 0;gap:5px}
+}
+@media(orientation:landscape) and (max-height:520px) {
+  .contact__links a,.contact__links .showreel-address {padding:0;margin:0}
+  .hero .actions a:not(.showreel-link) svg {display:none}
+}
+@media(max-width:560px) and (max-height:750px) and (orientation:portrait){
+  .contact {grid-template-areas:"title" "methods" "links" "qr";padding-top:15px;gap:10px}
+  .contact > .marker {display:none}
+  .contact__links a,.contact__links .showreel-address {padding-block:5px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px) {
+  .contact {padding-bottom:64px}
+}
+@media(orientation:landscape) and (max-height:370px) and (min-width:560px){
+  .contact {grid-template-areas:"title qr" "links qr" "methods qr";gap:6px 3vw}
+  .contact__qr {width:145px}
+}
