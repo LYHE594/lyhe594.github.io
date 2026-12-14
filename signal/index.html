@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e0e">
+<title>SIGNAL 2026 · 刘奕行作品集</title>
+<meta name="description" content="刘奕行的 2026 年影像作品集。87 秒，八个章节，电影剪辑、视觉设计与代码动画。">
+<link rel="canonical" href="https://lyhe594.github.io/signal/">
+<meta property="og:title" content="SIGNAL · 刘奕行作品集 2026">
+<meta property="og:description" content="电影剪辑、视觉设计与代码动画。点击观看完整影片。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyhe594.github.io/signal/">
+<meta property="og:image" content="https://lyhe594.github.io/signal/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="poster.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff4027'/%3E%3Cpath d='M0 17H8L13 6L18 25L23 17H32' stroke='black' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff4229;--paper:#f4f0e7;--soft:#aaa8a4;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#0b0b0c;color:var(--paper);font:14px Arial,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,1680px,calc((100svh - 150px)*16/9));padding:0 0 12px}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;border:0;background:none;padding:0;font:inherit}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,header a,header h1{display:flex;align-items:center}
+header{height:61px;justify-content:space-between;gap:14px}
+header a{gap:9px;min-height:44px;font-size:13px}
+header svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+header h1{margin:0;gap:12px;font:600 12px var(--mono);letter-spacing:.13em}
+header h1:before{content:'';width:7px;height:7px;background:var(--red);border-radius:50%}
+small{font:11px var(--mono);color:var(--soft)}
+.stage{position:relative;isolation:isolate;background:#0f0f0f;aspect-ratio:16/9;width:100%}
+video{display:block;width:100%;height:100%;object-fit:contain}
+#go{display:none;position:absolute;inset:0;width:100%;height:100%;align-items:center;justify-content:center}
+.js #go:not([hidden]){display:flex}
+#go span{position:absolute;top:77%;transform:translateY(-50%);display:flex;align-items:center;gap:13px;background:var(--red);border-radius:100px;color:#0e0e0f;box-shadow:0 3px 24px #0003;font-size:15px;font-weight:700;white-space:nowrap;padding:15px 23px;transition:background .2s,scale .2s;transform-origin:center top}
+#go svg{width:15px;height:18px;fill:currentColor}
+#go time{border-left:1px solid #15151566;padding-left:12px;font:600 13px var(--mono)}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(7px,1.1vw,17px);margin-top:20px}
+nav:empty{display:none}
+nav button{text-align:left;position:relative;border-top:1px solid #454547;padding:14px 0 8px;display:flex;align-items:baseline;gap:10px;min-height:44px;color:#b2b1ac;font:600 clamp(11px,1vw,14px) var(--mono);letter-spacing:.035em}
+nav button small{color:#868684;font-size:11px}
+nav button[aria-current]{color:var(--paper);border-color:var(--red)}
+nav button[aria-current] small{color:var(--red)}
+#note{position:absolute;top:5%;left:50%;transform:translateX(-50%);color:white;background:#171717ed;padding:8px 16px;max-width:95%;width:max-content;text-align:center;font-size:13px;pointer-events:none}
+#note:empty{display:none}
+@media(hover:hover){header a:hover,nav button:hover{color:var(--red)}nav button:hover{border-color:var(--red)}#go:hover span{scale:1.055;background:#ff6247}}
+@media(max-width:1100px),(max-height:715px){nav button{gap:5px;flex-direction:column;font-size:12px;padding-top:10px}}
+@media(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ main{width:100%;padding:12px 0 28px}
+ header{margin:0 4vw;height:56px}header h1{display:none}header a{font-size:12px}header a small{font-size:10px}
+ #go span{padding:9px 14px;font-size:12px;gap:8px}
+ #go time{font-size:11px;padding-left:8px}#go svg{width:11px;height:13px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:22px 5vw 0}nav button{flex-direction:row;gap:14px;align-items:center;padding:11px 0;min-height:47px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:535px){main{width:min(100vw,177.77svh);padding:0}header,nav{display:none}#go span{padding:10px 16px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>返回作品集</a>
+<h1>SIGNAL / SHOWREEL 2026</h1>
+<a id="download" href="signal-1080p60.mp4" download="SIGNAL-2026.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载高清版 <small>71.9 MB</small></a>
+</header>
+<section class="stage" aria-label="刘奕行 2026 年作品集 SIGNAL">
+<video aria-label="SIGNAL 2026 刘奕行作品集" controls playsinline preload="none" poster="poster.webp" src="signal-1080p60.mp4">请使用支持 MP4 的浏览器，或<a href="signal-1080p60.mp4">打开视频文件</a>。</video>
+<button id="go" aria-label="播放影片"><span><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1L15 9L1 17Z"/></svg>播放影片 <time datetime="PT87.65S">01:28</time></span></button>
+<div id="note" role="status"></div>
+</section>
+<nav aria-label="跳转至影片章节"></nav>
+</main>
+<script>
+const v=document.querySelector('video'),go=document.querySelector('#go'),note=document.querySelector('#note'),nav=document.querySelector('nav')
+const times=[0,17,28,52,80,100,136,175].map(n=>Math.ceil(n*60/128*60)/60)
+const names=['AWAKE','SIGNAL','EXECUTE','IMPACT','FORM','SILENCE','CREATE','IDENTITY']
+let wait,selected=-1,attempt=0
+function update(){
+ let active=times.filter(t=>t<=v.currentTime+.001).length-1
+ if(active===selected)return
+ selected=active
+ Array.from(nav.children).forEach((btn,i)=>{if(i===selected)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current')})
+}
+function busy(){clearTimeout(wait);wait=setTimeout(()=>{if(!v.paused)note.textContent='正在加载影片…'},750)}
+function ready(){clearTimeout(wait);note.textContent=''}
+function error(){ready();note.textContent='加载失败，请重试或下载原片';go.hidden=false;v.controls=false}
+async function play(at){
+ const id=++attempt
+ ready()
+ if(v.error)v.load()
+ if(typeof at==='number')v.currentTime=at
+ go.hidden=true
+ v.controls=true
+ busy()
+ try{await v.play()}catch(e){if(attempt===id&&e.name!=='AbortError')error()}
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button'),n=document.createElement('small')
+ n.textContent=String(i+1).padStart(2,'0')
+ b.append(n,name)
+ b.addEventListener('click',()=>play(times[i]))
+ nav.append(b)
+})
+go.addEventListener('click',()=>play(v.ended?0:undefined))
+v.addEventListener('error',error)
+v.addEventListener('playing',ready)
+v.addEventListener('pause',ready)
+v.addEventListener('waiting',busy)
+v.addEventListener('timeupdate',update)
+v.addEventListener('seeked',update)
+v.addEventListener('ended',()=>{ready();go.hidden=false;v.controls=false})
+v.addEventListener('play',()=>{go.hidden=true;v.controls=true})
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target!==document.body)return
+ if(e.code==='Space'){e.preventDefault();if(v.paused)play();else v.pause()}
+ if(e.key>='1'&&e.key<='8'&&e.key.length===1)play(times[Number(e.key)-1])
+})
+update()
+v.controls=false
+document.documentElement.classList.add('js')
+</script>
+</body>
+</html>
