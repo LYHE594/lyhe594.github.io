@@ -54,7 +54,28 @@ nav button[aria-current] small{color:var(--red)}
  #go time{font-size:11px;padding-left:8px}#go svg{width:11px;height:13px}
  nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:22px 5vw 0}nav button{flex-direction:row;gap:14px;align-items:center;padding:11px 0;min-height:47px;font-size:13px}
 }
-@media(orientation:landscape) and (max-height:535px){main{width:min(100vw,177.77svh);padding:0}header,nav{display:none}#go span{padding:10px 16px;font-size:13px}}
+#quality{display:none;align-items:center;gap:2px;margin-left:auto;background:#171719;border:1px solid #343436;padding:3px;border-radius:7px}
+.js #quality{display:flex}
+#quality button{padding:0 12px;height:29px;display:inline-flex;align-items:center;gap:6px;border-radius:4px;font:600 13px var(--mono);color:#bbb;white-space:nowrap}
+#quality small{font:11px var(--mono);color:inherit}
+#quality button[aria-pressed=true]{color:#101010;background:var(--red)}
+#quality button[aria-pressed=false]:hover{background:#323234;color:white}
+header{position:relative;gap:18px}
+header h1{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:1220px),(max-height:790px){header h1{display:none}}
+@media(max-width:740px),(max-height:610px){
+ header{gap:9px}#download small{display:none}
+ #quality{margin:auto;padding:2px}
+ #quality button{height:34px;padding:0 8px;font-size:12px;gap:4px}
+ #quality small{font-size:10px}header a{gap:5px}
+}
+@media(max-width:430px){#download .label{display:none}#download{min-width:34px;justify-content:center}#download svg{height:21px;width:21px}}
+@media(max-width:365px){header{margin:0 2vw}#quality button{padding:0 5px}header a{font-size:11px}}
+@media(orientation:landscape) and (max-height:535px){
+ main{width:min(100vw,calc((100svh - 46px)*16/9));padding:0}
+ header{height:46px;margin:0;display:flex}header h1,nav{display:none}
+ #go span{padding:10px 16px;font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -63,7 +84,11 @@ nav button[aria-current] small{color:var(--red)}
 <header>
 <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>返回作品集</a>
 <h1>SIGNAL / SHOWREEL 2026</h1>
-<a id="download" href="https://github.com/LYHE594/lyhe594.github.io/releases/download/signal-2026-4k/SIGNAL_Liu-Yihang_2026_4K60.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 4K 原片 <small>1.23 GB</small></a>
+<div id="quality" role="group" aria-label="播放清晰度">
+<button type="button" data-mode="hd" aria-pressed="true" aria-label="1080p 每秒 60 帧" title="1080p · 60 帧"><span>1080P</span><small>60帧</small></button>
+<button type="button" data-mode="uhd" aria-pressed="false" aria-label="4K 每秒 60 帧" title="4K · 60 帧，适合高速网络"><span>4K</span><small>60帧</small></button>
+</div>
+<a id="download" aria-label="下载 4K 原片，1.23 GB" title="下载 4K 原片 · 1.23 GB" href="https://github.com/LYHE594/lyhe594.github.io/releases/download/signal-2026-4k/SIGNAL_Liu-Yihang_2026_4K60.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="label">下载 4K 原片</span> <small>1.23 GB</small></a>
 </header>
 <section class="stage" aria-label="刘奕行 2026 年作品集 SIGNAL">
 <video aria-label="SIGNAL 2026 刘奕行作品集" controls playsinline preload="none" poster="poster.webp" src="signal-1080p60.mp4">请使用支持 MP4 的浏览器，或<a href="signal-1080p60.mp4">打开视频文件</a>。</video>
@@ -76,26 +101,141 @@ nav button[aria-current] small{color:var(--red)}
 const v=document.querySelector('video'),go=document.querySelector('#go'),note=document.querySelector('#note'),nav=document.querySelector('nav')
 const times=[0,17,28,52,80,100,136,175].map(n=>Math.ceil(n*60/128*60)/60)
 const names=['AWAKE','SIGNAL','EXECUTE','IMPACT','FORM','SILENCE','CREATE','IDENTITY']
-let wait,selected=-1,attempt=0
+const choices=[...document.querySelectorAll('#quality button')]
+const hd=v.getAttribute('src'),uhd='uhd/stream.m3u8'
+const nativeHLS=!!v.canPlayType('application/vnd.apple.mpegurl')&&(!window.MediaSource||/^Apple/.test(navigator.vendor))
+let mode='hd',source='hd',engine,library,epoch=0,pending=null,selected=-1,savedTime=0
+let wait,limit,notice,playId=0
+function indicate(m){
+ mode=m
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))
+}
+function message(s,ms=0){
+ clearTimeout(notice)
+ note.textContent=s
+ if(ms)notice=setTimeout(()=>message(''),ms)
+}
 function update(){
- let active=times.filter(t=>t<=v.currentTime+.001).length-1
+ const t=pending?pending.time:v.currentTime
+ if(!pending&&v.readyState>=1&&!v.error)savedTime=t
+ const active=times.filter(start=>start<=t+.001).length-1
  if(active===selected)return
  selected=active
- Array.from(nav.children).forEach((btn,i)=>{if(i===selected)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current')})
+ Array.from(nav.children).forEach((b,i)=>i===active?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
 }
-function busy(){clearTimeout(wait);wait=setTimeout(()=>{if(!v.paused)note.textContent='正在加载影片…'},750)}
-function ready(){clearTimeout(wait);note.textContent=''}
-function error(){ready();note.textContent='加载失败，请重试或下载原片';go.hidden=false;v.controls=false}
-async function play(at){
- const id=++attempt
- ready()
- if(v.error)v.load()
- if(typeof at==='number')v.currentTime=at
- go.hidden=true
- v.controls=true
+function stopTimers(){clearTimeout(wait);clearTimeout(limit)}
+function busy(){
+ clearTimeout(wait)
+ wait=setTimeout(()=>{
+  if(pending||!v.paused)message(mode==='uhd'?'正在缓冲 4K，可切回 1080P':'正在加载影片…')
+ },900)
+}
+function loadPlayer(){
+ if(window.Hls)return Promise.resolve(window.Hls)
+ if(!library)library=new Promise((resolve,reject)=>{
+  const s=document.createElement('script')
+  s.src='vendor/hls-1.7.5.min.js'
+  s.onload=()=>resolve(window.Hls)
+  s.onerror=()=>{library=null;s.remove();reject(Error('HLS'))}
+  document.head.appendChild(s)
+ })
+ return library
+}
+function failure(){
+ if(mode==='uhd'){
+  const at=pending?.time??savedTime, resume=pending?.resume??!v.paused
+  indicate('hd')
+  switchSource('hd',at,resume,true)
+  return
+ }
+ stopTimers()
+ pending=null
+ message('加载失败，请重试或下载原片')
+ go.hidden=false
+ v.controls=false
+}
+function requestPlay(){
+ const id=++playId
+ v.play().catch(e=>{
+  if(id!==playId||e.name==='AbortError')return
+  if(e.name==='NotAllowedError'){
+   if(pending)pending.resume=false
+   message('请点击播放继续',3000)
+   return
+  }
+  if(v.error||mode==='uhd')failure()
+ })
+}
+function settle(){
+ if(!pending||!pending.loaded||v.seeking||v.readyState<2)return
+ const {time,resume,reason}=pending
+ if(Math.abs(v.currentTime-time)>1.0&&v.currentTime<time)return
+ if(mode==='uhd'&&v.videoWidth!==3840){failure();return}
+ pending=null
+ stopTimers()
+ message(reason?'4K 加载失败，已切回 1080P':'',4200)
+ if(resume&&v.paused)requestPlay()
+ if(!resume&&!v.paused)v.pause()
+ update()
+}
+function switchSource(m,time,resume,reason=false){
+ const id=++epoch,rate=v.playbackRate
+ ++playId
+ stopTimers()
+ message('')
+ const state=pending={time,resume,reason,loaded:false}
+ source=m
+ v.pause()
+ if(engine){engine.destroy();engine=null}
+ go.hidden=true;v.controls=true;v.preload='auto'
  busy()
- try{await v.play()}catch(e){if(attempt===id&&e.name!=='AbortError')error()}
+ limit=setTimeout(()=>{if(id===epoch&&pending)failure()},24000)
+ function attach(hls){
+  if(id!==epoch||pending!==state)return
+  v.onloadedmetadata=()=>{
+   if(id!==epoch||pending!==state)return
+   state.loaded=true
+   v.playbackRate=rate
+   if(state.time>0)v.currentTime=Math.min(state.time,Math.max(0,v.duration-.05))
+   settle()
+  }
+  if(hls){
+   engine=hls
+   const H=window.Hls
+   hls.on(H.Events.ERROR,(_,e)=>{if(id===epoch&&e.fatal)failure()})
+   hls.attachMedia(v)
+   hls.loadSource(uhd)
+  }else{
+   v.src=m==='hd'?hd:uhd
+   v.load()
+  }
+  v.playbackRate=rate
+  if(state.resume)requestPlay()
+ }
+ if(m==='hd'||nativeHLS){attach(null);return}
+ loadPlayer().then(H=>{
+  if(epoch!==id)return
+  if(H&&H.isSupported()){
+   attach(new H({startPosition:state.time,maxBufferLength:12,maxMaxBufferLength:20,backBufferLength:8,capLevelToPlayerSize:false}))
+  }else if(v.canPlayType('application/vnd.apple.mpegurl'))attach(null)
+  else failure()
+ }).catch(()=>{if(id===epoch)failure()})
 }
+function choose(m){
+ if(mode===m)return
+ const at=pending?.time??v.currentTime,resume=pending?.resume??!v.paused
+ indicate(m)
+ if(go.hidden)switchSource(m,at,resume)
+ else if(m==='uhd'&&!nativeHLS)loadPlayer().catch(()=>{})
+}
+function play(at){
+ const start=at??(v.ended?0:v.error?savedTime:v.currentTime)
+ if(mode!==source||v.error||pending){switchSource(mode,start,true);return}
+ message('');go.hidden=true;v.controls=true
+ if(at!==undefined||v.ended)v.currentTime=start
+ busy();requestPlay()
+}
+choices.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.mode)))
 names.forEach((name,i)=>{
  const b=document.createElement('button'),n=document.createElement('small')
  n.textContent=String(i+1).padStart(2,'0')
@@ -103,20 +243,23 @@ names.forEach((name,i)=>{
  b.addEventListener('click',()=>play(times[i]))
  nav.append(b)
 })
-go.addEventListener('click',()=>play(v.ended?0:undefined))
-v.addEventListener('error',error)
-v.addEventListener('playing',ready)
-v.addEventListener('pause',ready)
+go.addEventListener('click',()=>play())
+v.addEventListener('error',()=>{if(v.error&&!engine)failure()})
+v.addEventListener('playing',()=>{settle();clearTimeout(wait);if(!pending&&note.textContent.startsWith('正在'))message('')})
+v.addEventListener('pause',()=>{if(!pending){clearTimeout(wait);if(note.textContent.startsWith('正在'))message('')}})
 v.addEventListener('waiting',busy)
-v.addEventListener('timeupdate',update)
-v.addEventListener('seeked',update)
-v.addEventListener('ended',()=>{ready();go.hidden=false;v.controls=false})
+v.addEventListener('timeupdate',()=>{settle();update()})
+v.addEventListener('loadeddata',settle)
+v.addEventListener('seeked',()=>{settle();update()})
+v.addEventListener('canplay',settle)
+v.addEventListener('ended',()=>{stopTimers();message('');pending=null;go.hidden=false;v.controls=false})
 v.addEventListener('play',()=>{go.hidden=true;v.controls=true})
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target!==document.body)return
  if(e.code==='Space'){e.preventDefault();if(v.paused)play();else v.pause()}
  if(e.key>='1'&&e.key<='8'&&e.key.length===1)play(times[Number(e.key)-1])
 })
+indicate('hd')
 update()
 v.controls=false
 document.documentElement.classList.add('js')
