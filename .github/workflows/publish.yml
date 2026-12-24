@@ -1,0 +1,73 @@
+name: Publish Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository_id == '1510079715'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+    steps:
+      - name: Verify release snapshot
+        env:
+          SNAPSHOT_URL: ${{ secrets.SNAPSHOT_URL }}
+          SNAPSHOT_DIGEST: ${{ secrets.SNAPSHOT_DIGEST }}
+        shell: python
+        run: |
+          import hashlib, os, pathlib, subprocess, tarfile, tempfile, sys
+          from urllib.parse import urlsplit
+          url = os.environ.pop('SNAPSHOT_URL')
+          expected = os.environ.pop('SNAPSHOT_DIGEST')
+          if urlsplit(url).hostname != 'codeload.github.com' or not url.startswith('https://'):
+              sys.exit('Request a fresh release.')
+          root = pathlib.Path('_site')
+          root.mkdir()
+          with tempfile.TemporaryDirectory() as folder:
+              path = pathlib.Path(folder) / 'release.tar.gz'
+              result = subprocess.run(['curl','-fs','--proto','=https','--retry','2','--max-time','180','--output',str(path),url])
+              if result.returncode:
+                  sys.exit('Release expired or unavailable.')
+              entries = []
+              with tarfile.open(path,'r:gz') as tar:
+                  for item in tar:
+                      if item.isdir():
+                          continue
+                      parts = pathlib.PurePosixPath(item.name).parts[1:]
+                      if not item.isfile() or not parts or '..' in parts or any(part.startswith('.') and part != '.nojekyll' for part in parts):
+                          sys.exit('Unexpected entry.')
+                      target = root.joinpath(*parts)
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      data = tar.extractfile(item).read()
+                      with target.open('xb') as fp:
+                          fp.write(data)
+                      entries.append(('/'.join(parts),hashlib.sha256(data).hexdigest()))
+              digest = hashlib.sha256(''.join(f'{key} {value}\n' for key,value in sorted(entries)).encode()).hexdigest()
+              if digest != expected or not (root / 'index.html').is_file():
+                  sys.exit('Release content mismatch.')
+          print('Release verified.')
+      - name: Package site
+        id: package
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: _site
+          retention-days: 1
+          include-hidden-files: true
+      - name: Deploy site
+        if: github.repository == 'LYHE594/lyhe594.github.io'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Remove temporary artifact
+        if: always() && steps.package.outputs.artifact_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.package.outputs.artifact_id }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT"
+
